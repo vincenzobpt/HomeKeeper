@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="432" height="432">
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#14B8A6"/>
+      <stop offset="1" stop-color="#0E7490"/>
+    </linearGradient>
+    <clipPath id="left"><rect x="0" y="0" width="54" height="108"/></clipPath>
+    <clipPath id="right"><rect x="54" y="0" width="54" height="108"/></clipPath>
+    <clipPath id="round"><circle cx="54" cy="54" r="54"/></clipPath>
+  </defs>
+  <g clip-path="url(#round)">
+    <rect x="0" y="0" width="54" height="108" fill="#EEEBE3"/>
+    <rect x="54" y="0" width="54" height="108" fill="url(#sea)"/>
+    <path id="house" fill-rule="evenodd" clip-path="url(#left)" fill="#1F2328"
+      d="M54,30 L28.4,51.1 A2.6,2.6 0 0 0 30.1,55.7 H35 V74 A4,4 0 0 0 39,78 H69 A4,4 0 0 0 73,74 V55.7 H77.9 A2.6,2.6 0 0 0 79.6,51.1 Z M48,78 V67 A6,6 0 0 1 60,67 V78 Z"/>
+    <path fill-rule="evenodd" clip-path="url(#right)" fill="#FFFFFF"
+      d="M54,30 L28.4,51.1 A2.6,2.6 0 0 0 30.1,55.7 H35 V74 A4,4 0 0 0 39,78 H69 A4,4 0 0 0 73,74 V55.7 H77.9 A2.6,2.6 0 0 0 79.6,51.1 Z M48,78 V67 A6,6 0 0 1 60,67 V78 Z"/>
+  </g>
+</svg>

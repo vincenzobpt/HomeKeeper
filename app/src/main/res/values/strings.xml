@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HomeKeeper</string>
+
+    <!-- Status card -->
+    <string name="status_on_title">Keeping %1$s as Home</string>
+    <string name="status_on_text">When the phone switches Home to another launcher, for example after paper mode, HomeKeeper puts %1$s back within a second or two.</string>
+    <string name="status_off_title">Paused</string>
+    <string name="status_off_text">HomeKeeper is not watching. Turn it on to keep your launcher as Home.</string>
+    <string name="status_no_target_title">Pick your launcher</string>
+    <string name="status_no_target_text">Choose below the launcher HomeKeeper should keep as Home.</string>
+    <string name="status_switch">Watch</string>
+
+    <!-- Requirements -->
+    <string name="section_setup">Setup</string>
+    <string name="shizuku_ready">Shizuku is running and allows HomeKeeper</string>
+    <string name="shizuku_no_permission">Shizuku is running but HomeKeeper is not allowed yet</string>
+    <string name="shizuku_not_running">Shizuku is not running</string>
+    <string name="shizuku_not_installed">Shizuku is not installed</string>
+    <string name="shizuku_why">Changing the Home app needs shell rights, which Shizuku lends.</string>
+    <string name="shizuku_allow">Allow</string>
+    <string name="shizuku_open">Open Shizuku</string>
+    <string name="shizuku_get">Get Shizuku</string>
+    <string name="a11y_ok">Accessibility service: on</string>
+    <string name="a11y_off">Accessibility service: off</string>
+    <string name="a11y_why">Keeps HomeKeeper running: TCL closes other apps when paper mode starts.</string>
+    <string name="a11y_allow">Turn on</string>
+    <string name="a11y_description">HomeKeeper watches only which app comes to the front, to see when the phone switches Home to another launcher. It reads no screen content. Its only action is pressing Home when another launcher stays on screen after paper mode. TCL closes most apps when paper mode starts; apps with this service stay running.</string>
+    <string name="locked_ok">Locked in Recents</string>
+    <string name="locked_off">Not locked in Recents</string>
+    <string name="locked_why">TCL\'s battery saver closes apps that are not locked, and then HomeKeeper stops working.</string>
+    <string name="locked_allow">Lock</string>
+    <string name="notifications_ok">Notifications: on</string>
+    <string name="notifications_off">Notifications: off</string>
+    <string name="notifications_why">HomeKeeper warns you only when it cannot restore your launcher.</string>
+    <string name="notifications_allow">Turn on</string>
+
+    <!-- Launcher list -->
+    <string name="section_launcher">Your launcher</string>
+    <string name="launcher_current">Current Home</string>
+    <string name="restore_now">Restore now</string>
+
+    <!-- Activity -->
+    <string name="section_activity">Activity</string>
+    <string name="activity_empty">Nothing yet. Events appear here when the Home app changes.</string>
+    <string name="activity_clear">Clear</string>
+
+    <!-- Results and log lines -->
+    <string name="log_home_now">Home is now %1$s</string>
+    <string name="log_paper_mode">Paper mode is on: leaving its Home alone</string>
+    <string name="log_restored">Restored %1$s (it was %2$s) in %3$.1f s</string>
+    <string name="log_restored_retry">Restored %1$s (it was %2$s) in %3$.1f s, after %4$d tries</string>
+    <string name="log_brought_forward">Showed %1$s: another launcher was on screen</string>
+    <string name="log_reverted">The phone put %1$s back; trying again</string>
+    <string name="log_failed">Could not restore %1$s: %2$s</string>
+    <string name="log_gave_up">Gave up: the phone keeps changing Home (%1$d times in 2 minutes)</string>
+    <string name="log_no_shizuku">Could not restore %1$s: Shizuku is not ready</string>
+    <string name="result_already">%1$s is already your Home</string>
+    <string name="result_paused">HomeKeeper is paused</string>
+    <string name="result_no_target">Pick a launcher first</string>
+    <string name="result_paper_mode">Paper mode is on; your launcher comes back when you leave it</string>
+
+    <!-- Notification -->
+    <string name="channel_problems">Problems</string>
+    <string name="notify_title">%1$s was not restored</string>
+    <string name="notify_shizuku">Shizuku is not running. Start it, then tap here.</string>
+    <string name="notify_failed">The phone refused the change. Tap to see why.</string>
+</resources>
