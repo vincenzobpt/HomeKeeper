@@ -39,3 +39,7 @@ $BT/apksigner sign --ks signing/homekeeper.jks --ks-key-alias homekeeper --out d
 ```
 
 L'icona nasce da `design/icon.svg`. Le stesse forme sono in `app/src/main/res/drawable/ic_launcher_*.xml`.
+
+## Licenza
+
+Copyright (C) 2026 Vincenzo Buonomano. Distribuito sotto [GNU GPL-3.0](LICENSE), con un termine aggiuntivo (sezione 7(b)) descritto in [NOTICE](NOTICE). Chi distribuisce HomeKeeper o un'opera derivata deve conservare la dicitura "Based on HomeKeeper by Vincenzo Buonomano — https://github.com/vincenzobpt/HomeKeeper". La dicitura va nella documentazione e, se c'è, nella schermata delle informazioni o dei crediti.

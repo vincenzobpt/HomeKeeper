@@ -1,0 +1,30 @@
+HomeKeeper
+Copyright (C) 2026 Vincenzo Buonomano
+https://github.com/vincenzobpt/HomeKeeper
+
+This program is free software: you can redistribute it and/or modify it
+under the terms of the GNU General Public License as published by the Free
+Software Foundation, version 3 of the License (see the LICENSE file).
+
+This program is distributed in the hope that it will be useful, but WITHOUT
+ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+
+Additional term under section 7(b) of the GNU GPL version 3
+-----------------------------------------------------------
+
+Anyone who conveys this program, or a work based on it, in source or object
+form, must preserve the following author attribution:
+
+    Based on HomeKeeper by Vincenzo Buonomano
+    https://github.com/vincenzobpt/HomeKeeper
+
+The attribution must appear:
+
+  1. in the documentation of the conveyed work (for example its README,
+     description or release notes), and
+  2. in the work's "About", credits or legal notices screen, if it has one.
+
+This file, including this additional term, must be kept with every copy of
+the program or of a work based on it.
