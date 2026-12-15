@@ -4,10 +4,16 @@ Android app for the TCL NXTPAPER (T952K). When you leave the black-and-white pap
 
 ## Install
 
-1. Start [Shizuku](https://shizuku.rikka.app/) on the phone.
-2. Download `HomeKeeper-<version>.apk` from [Releases](https://github.com/vincenzobpt/HomeKeeper/releases) and install it with adb: `adb install HomeKeeper-<version>.apk`. Do not install it from a file manager: Play Protect blocks apps with an accessibility service that are installed from a file.
-3. Open HomeKeeper, allow Shizuku, then turn on the accessibility service and the Recents lock.
-4. Pick your launcher in the list.
+Everything is done on the phone, no computer needed.
+
+1. Install and start [Shizuku](https://shizuku.rikka.app/).
+2. Turn off Play Protect for a moment: open the **Play Store**, tap your profile picture, then **Play Protect**, then the gear icon, and turn off **Scan apps with Play Protect**. Otherwise it blocks the install, because HomeKeeper uses an accessibility service and does not come from the Play Store.
+3. Download `HomeKeeper-<version>.apk` from [Releases](https://github.com/vincenzobpt/HomeKeeper/releases/latest), open it and tap **Install**. If Android asks, allow your browser or file manager to install apps.
+4. Turn Play Protect back on, in the same place.
+5. Open HomeKeeper, allow Shizuku, then turn on the accessibility service and the Recents lock.
+6. Pick your launcher in the list.
+
+If Android says the accessibility service is a "restricted setting", open **Settings > Apps > HomeKeeper**, tap the three-dot menu, choose **Allow restricted settings**, and try again.
 
 ## How it works
 
@@ -27,7 +33,6 @@ Android app for the TCL NXTPAPER (T952K). When you leave the black-and-white pap
 
 - Shizuku running, with permission granted to HomeKeeper. The TCL runs the thedjchi fork: turn on "Start on boot", or start it by hand after every reboot.
 - The accessibility service on. The "Turn on" button enables it through Shizuku; if Shizuku is not ready, it opens the Accessibility settings.
-- Install the APK with adb, not from a file manager (see Install).
 
 ## Build
 
