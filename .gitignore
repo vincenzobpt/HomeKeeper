@@ -9,3 +9,9 @@ signing/
 *.iml
 .DS_Store
 dist/
+
+# Local AI tooling
+.codex/
+.mcp.json
+.repowise/
+AGENTS.md
