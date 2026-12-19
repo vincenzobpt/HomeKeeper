@@ -51,11 +51,30 @@ class KeeperService : AccessibilityService() {
         launchers = homeActivities.values.toSet() + Homes.PAPER_MODE_HOME
     }
 
+    private var bubble: Bubble? = null
+
+    /** TCL's paper-mode switch: the value its hardware key writes, and follows from the shell too. */
+    private val paperObserver = object : ContentObserver(Handler(Looper.getMainLooper())) {
+        override fun onChange(selfChange: Boolean) = showBubble()
+    }
+
+    private fun showBubble() {
+        val paper = runCatching { Settings.Secure.getInt(contentResolver, PAPER_SWITCH, 0) == 1 }.getOrDefault(false)
+        runCatching { bubble?.show(paper) }.onFailure { Log.w(TAG, "bubble failed", it) }
+    }
+
     override fun onServiceConnected() {
         super.onServiceConnected()
         readLaunchers()
         instance = this
         watched().forEach { contentResolver.registerContentObserver(it, false, observer) }
+        bubble = Bubble(this) {
+            scope.launch {
+                if (Privileged.awaitReady(applicationContext)) Privileged.run("settings put secure $PAPER_SWITCH 0")
+            }
+        }
+        contentResolver.registerContentObserver(Settings.Secure.getUriFor(PAPER_SWITCH), false, paperObserver)
+        showBubble()
         scope.launch {
             for (ignored in checks) {
                 runCatching { readLaunchers() }
@@ -121,6 +140,8 @@ class KeeperService : AccessibilityService() {
     override fun onDestroy() {
         if (instance === this) instance = null
         contentResolver.unregisterContentObserver(observer)
+        contentResolver.unregisterContentObserver(paperObserver)
+        runCatching { bubble?.show(false) }
         scope.cancel()
         Store.bump()
         super.onDestroy()
@@ -128,6 +149,7 @@ class KeeperService : AccessibilityService() {
 
     companion object {
         private const val TAG = "HomeKeeper"
+        private const val PAPER_SWITCH = "TSWT_state"
 
         /** Gaps between front checks: TCL starts its launcher up to a few seconds after the switch. */
         private val FRONT_CHECKS_MS = longArrayOf(300, 700, 1_000, 1_500, 2_500)

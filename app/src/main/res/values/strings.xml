@@ -25,7 +25,7 @@
     <string name="a11y_off">Accessibility service: off</string>
     <string name="a11y_why">Keeps HomeKeeper running: TCL closes other apps when paper mode starts.</string>
     <string name="a11y_allow">Turn on</string>
-    <string name="a11y_description">HomeKeeper watches only which app comes to the front, to see when the phone switches Home to another launcher. It reads no screen content. Its only action is pressing Home when another launcher stays on screen after paper mode. TCL closes most apps when paper mode starts; apps with this service stay running.</string>
+    <string name="a11y_description">HomeKeeper watches only which app comes to the front, to see when the phone switches Home to another launcher. It reads no screen content. Its only actions are pressing Home when another launcher stays on screen after paper mode, and showing a button that leaves paper mode. TCL closes most apps when paper mode starts; apps with this service stay running.</string>
     <string name="locked_ok">Locked in Recents</string>
     <string name="locked_off">Not locked in Recents</string>
     <string name="locked_why">TCL\'s battery saver closes apps that are not locked, and then HomeKeeper stops working.</string>
@@ -52,6 +52,8 @@
     <string name="tcl_pick_other">Pick another launcher first</string>
     <string name="tcl_no_shizuku">Shizuku is not ready</string>
     <string name="tcl_failed">The phone refused: %1$s</string>
+
+    <string name="bubble_description">Leave paper mode</string>
 
     <!-- Activity -->
     <string name="section_activity">Activity</string>

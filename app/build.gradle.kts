@@ -12,8 +12,8 @@ android {
         applicationId = "app.homekeeper"
         minSdk = 34
         targetSdk = 36
-        versionCode = 7
-        versionName = "1.2.0"
+        versionCode = 8
+        versionName = "1.3.0"
     }
 
     buildTypes {

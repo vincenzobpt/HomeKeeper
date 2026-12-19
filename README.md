@@ -27,6 +27,7 @@ If Android says the accessibility service is a "restricted setting", open **Sett
 - The launcher list is read again before every check. The service can restart while the phone is in paper mode, and at that moment the list can be incomplete.
 - TCL's power saver (`NormalPowerSaveManager`, "stop black app") stops apps while the screen is off, and a force-stop turns the accessibility service off. Apps in `system/recents_task_locked_state` (the Recents lock) are left alone. HomeKeeper adds itself to that list and, when you open it, turns the accessibility service back on through Shizuku.
 - The app can disable the TCL launcher and enable it again. With gesture navigation that launcher provides the Recents screen, so Recents is gone while it is disabled.
+- While paper mode is on, a round button floats over the screen: drag it to move it, tap it to leave paper mode (`secure/TSWT_state`, written through Shizuku).
 - The system log (`adb logcat -s HomeKeeper`) shows every screen check.
 
 ## Requirements
