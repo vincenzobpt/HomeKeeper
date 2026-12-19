@@ -31,6 +31,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -114,6 +115,7 @@ private fun MainScreen() {
     val scope = rememberCoroutineScope()
     val snackbar = remember { SnackbarHostState() }
     var busy by remember { mutableStateOf(false) }
+    var askDisable by remember { mutableStateOf(false) }
 
     val homes = remember(tick) { Homes.installed(context) }
     val current = remember(tick) { Homes.current(context) }
@@ -131,6 +133,7 @@ private fun MainScreen() {
         Store.bump()
     }
     val notifications = remember(tick) { Notifier.canNotify(context) }
+    val tclDisabled = remember(tick) { TclLauncher.isDisabled(context) }
 
     val askNotifications = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { Store.bump() }
 
@@ -143,6 +146,30 @@ private fun MainScreen() {
             Store.bump()
             if (message != null) snackbar.showSnackbar(message)
         }
+    }
+
+    fun setTclDisabled(disabled: Boolean) {
+        scope.launch {
+            val message = TclLauncher.setDisabled(context, disabled)
+            Store.bump()
+            snackbar.showSnackbar(message)
+        }
+    }
+
+    if (askDisable) {
+        AlertDialog(
+            onDismissRequest = { askDisable = false },
+            title = { Text(stringResource(R.string.tcl_confirm_title)) },
+            text = { Text(stringResource(R.string.tcl_confirm_text)) },
+            confirmButton = {
+                TextButton(onClick = { askDisable = false; setTclDisabled(true) }) {
+                    Text(stringResource(R.string.tcl_disable))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { askDisable = false }) { Text(stringResource(android.R.string.cancel)) }
+            },
+        )
     }
 
     // Through Shizuku when it can, so no trip to the settings; otherwise the Accessibility page.
@@ -280,6 +307,20 @@ private fun MainScreen() {
                     Icon(Icons.Filled.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(stringResource(R.string.restore_now))
+                }
+            }
+
+            if (tclDisabled != null) {
+                item { SectionTitle(stringResource(R.string.section_tcl)) }
+                item {
+                    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
+                        Requirement(
+                            true,
+                            stringResource(if (tclDisabled) R.string.tcl_disabled else R.string.tcl_enabled),
+                            stringResource(R.string.tcl_why),
+                            stringResource(if (tclDisabled) R.string.tcl_enable else R.string.tcl_disable),
+                        ) { if (tclDisabled) setTclDisabled(false) else askDisable = true }
+                    }
                 }
             }
 

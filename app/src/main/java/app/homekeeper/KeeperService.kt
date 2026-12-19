@@ -107,7 +107,9 @@ class KeeperService : AccessibilityService() {
 
     /** Package and full class name of the focused app's activity, read through the shell. */
     private suspend fun topActivity(): Pair<String, String>? {
-        val line = Privileged.run("dumpsys window | grep -m1 mFocusedApp=")?.output ?: return null
+        // The phone's own display only: a virtual one can be listed first, with nothing focused.
+        val line = Privileged.run("dumpsys window | sed -n '/Display: mDisplayId=0 /,\$p' | grep -m1 mFocusedApp=")
+            ?.output ?: return null
         val match = TOP_ACTIVITY.find(line) ?: return null
         val pkg = match.groupValues[1]
         val cls = match.groupValues[2].let { if (it.startsWith(".")) pkg + it else it }

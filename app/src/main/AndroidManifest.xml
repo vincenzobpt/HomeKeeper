@@ -9,6 +9,7 @@
             <category android:name="android.intent.category.HOME" />
         </intent>
         <package android:name="moe.shizuku.privileged.api" />
+        <package android:name="com.tcl.android.launcher" />
     </queries>
 
     <application

@@ -4,7 +4,7 @@
 
     <!-- Status card -->
     <string name="status_on_title">Keeping %1$s as Home</string>
-    <string name="status_on_text">When the phone switches Home to another launcher, for example after paper mode, HomeKeeper puts %1$s back within a second or two.</string>
+    <string name="status_on_text">When the phone switches Home to another launcher, for example after paper mode, HomeKeeper puts %1$s back within a few seconds.</string>
     <string name="status_off_title">Paused</string>
     <string name="status_off_text">HomeKeeper is not watching. Turn it on to keep your launcher as Home.</string>
     <string name="status_no_target_title">Pick your launcher</string>
@@ -39,6 +39,19 @@
     <string name="section_launcher">Your launcher</string>
     <string name="launcher_current">Current Home</string>
     <string name="restore_now">Restore now</string>
+
+    <!-- TCL launcher -->
+    <string name="section_tcl">TCL launcher</string>
+    <string name="tcl_enabled">TCL launcher is enabled</string>
+    <string name="tcl_disabled">TCL launcher is disabled</string>
+    <string name="tcl_why">It also draws the Recents screen: while it is disabled, Recents does not work.</string>
+    <string name="tcl_disable">Disable</string>
+    <string name="tcl_enable">Enable</string>
+    <string name="tcl_confirm_title">Disable the TCL launcher?</string>
+    <string name="tcl_confirm_text">The Recents screen (switching between open apps) stops working until you enable it again here. With gesture navigation, other gestures may stop too.</string>
+    <string name="tcl_pick_other">Pick another launcher first</string>
+    <string name="tcl_no_shizuku">Shizuku is not ready</string>
+    <string name="tcl_failed">The phone refused: %1$s</string>
 
     <!-- Activity -->
     <string name="section_activity">Activity</string>

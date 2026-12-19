@@ -13,7 +13,7 @@ object Fixer {
     private const val ATTEMPTS = 3
 
     /** The phone may change Home again just after us: check again after this long. */
-    private const val SETTLE_MS = 2_500L
+    private const val SETTLE_MS = 1_000L
 
     /** More restores than this in [WAR_WINDOW_MS] means something keeps fighting back: stop. */
     private const val WAR_LIMIT = 6

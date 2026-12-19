@@ -26,7 +26,7 @@ If Android says the accessibility service is a "restricted setting", open **Sett
 - After the restore, TCL leaves its own Home on screen. For about 6 s the app reads the focused activity (`dumpsys window`, line `mFocusedApp`). If it is another launcher's Home, it sends the HOME intent from the shell (`am start -a MAIN -c HOME`), which opens the chosen launcher. On this TCL `performGlobalAction(GLOBAL_ACTION_HOME)` returns false: the app tries it first, then uses the shell.
 - The launcher list is read again before every check. The service can restart while the phone is in paper mode, and at that moment the list can be incomplete.
 - TCL's power saver (`NormalPowerSaveManager`, "stop black app") stops apps while the screen is off, and a force-stop turns the accessibility service off. Apps in `system/recents_task_locked_state` (the Recents lock) are left alone. HomeKeeper adds itself to that list and, when you open it, turns the accessibility service back on through Shizuku.
-- Do not disable the TCL launcher: with gesture navigation it provides the Recents screen.
+- The app can disable the TCL launcher and enable it again. With gesture navigation that launcher provides the Recents screen, so Recents is gone while it is disabled.
 - The system log (`adb logcat -s HomeKeeper`) shows every screen check.
 
 ## Requirements
